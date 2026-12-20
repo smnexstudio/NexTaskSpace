@@ -16,7 +16,8 @@ release/1.0.1 ──PR──▶ main      version bump; tests run
 3. **CI** ([ci.yml](workflows/ci.yml)) runs the tests ([tests.yml](workflows/tests.yml)): version check, Rust
    format, clippy, Rust tests, UI tests, type check and build. Every check runs even if one fails. The results
    appear as one comment on the pull request, updated on each push.
-4. When the check is green, merge with **Squash and merge** and delete the branch.
+4. When the check is green, merge with **Squash and merge**. Keep the branch: its own commits show how the
+   change was made, step by step, which the single squashed commit on `main` doesn't.
 
 The end-to-end suites (`pnpm e2e`) don't run in CI. Run them on your computer before a release.
 
@@ -59,5 +60,5 @@ check before anything is public.
 - **Require status checks to pass**: add **CI / Tests** (it can be picked after CI has run once). Tick
   **Require branches to be up to date before merging**.
 
-**Merging** (Settings › General › Pull Requests): allow **squash merging** only, and tick **Automatically
-delete head branches**.
+**Merging** (Settings › General › Pull Requests): allow **squash merging** only, and leave **Automatically
+delete head branches** off, so merged branches stay to look back at.

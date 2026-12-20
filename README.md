@@ -2,11 +2,17 @@
 
 **A private task tracker for one person with several projects.**
 
+**[Documentation](https://smnexstudio.github.io/nextaskspace/docs/index.html)** ·
+[Download](https://github.com/smnexstudio/NexTaskSpace/releases) ·
+[Website](https://smnexstudio.github.io/nextaskspace.html)
+
 NexTaskSpace is a desktop app for Windows and Linux. It keeps your projects, tasks and daily plan in a single
 database on your own computer. It borrows the useful parts of Jira and Kanban (projects, task keys, a board, epics,
 releases) and leaves out what a team tool needs: accounts, permissions and servers.
 
 It is built for individuals, often developers, who juggle a few projects at once and want to start less and finish more.
+
+![Today: your focus tasks, planned time against your daily capacity, and what is overdue or due soon](.github/assets/today.png)
 
 ## Why NexTaskSpace?
 
@@ -59,6 +65,20 @@ It is built for individuals, often developers, who juggle a few projects at once
 
 **Not included:** sprints, a calendar view, reports or charts, task-to-task links (only a Blocked flag), Git or
 pull-request integration, a cloud service, and any team features.
+
+## Screenshots
+
+![The all-projects board: Ready, In progress with its WIP limit, Review and Done this week](.github/assets/board.png)
+
+**The board.** Every active project on one Kanban board, with a WIP limit on In progress.
+
+![A task with a table in its description, labels, a release and comments from an AI agent](.github/assets/task.png)
+
+**A task.** Rich-text descriptions, labels, epics, releases, comments and a full change history.
+
+![Settings › Agents: set up an AI agent with one command, and undo any change it made](.github/assets/agents.png)
+
+**Settings › Agents.** Set up an AI agent with one command. Every change it makes is listed, and you can undo it.
 
 ## Install
 
@@ -168,7 +188,7 @@ See the [privacy policy](https://smnexstudio.github.io/nextaskspace-privacy-poli
 
 ## Documentation
 
-Full docs: **[https://smnexstudio.github.io/nextaskspace/docs/](https://smnexstudio.github.io/nextaskspace/docs/)**. 
+Full docs: **[smnexstudio.github.io/nextaskspace/docs](https://smnexstudio.github.io/nextaskspace/docs/index.html)**
 
 | Topic              | Page                                                                                                                                                                                                                                                                                      |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
