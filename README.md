@@ -2,6 +2,10 @@
 
 **A private task tracker for one person with several projects.**
 
+**[Documentation](https://smnexstudio.github.io/nextaskspace/docs/index.html)** ·
+[Download](https://github.com/smnexstudio/NexTaskSpace/releases) ·
+[Website](https://smnexstudio.github.io/nextaskspace.html)
+
 NexTaskSpace is a desktop app for Windows and Linux. It keeps your projects, tasks and daily plan in a single
 database on your own computer. It borrows the useful parts of Jira and Kanban (projects, task keys, a board, epics,
 releases) and leaves out what a team tool needs: accounts, permissions and servers.
@@ -184,7 +188,7 @@ See the [privacy policy](https://smnexstudio.github.io/nextaskspace-privacy-poli
 
 ## Documentation
 
-Full docs: **[https://smnexstudio.github.io/nextaskspace/docs/](https://smnexstudio.github.io/nextaskspace/docs/)**. 
+Full docs: **[smnexstudio.github.io/nextaskspace/docs](https://smnexstudio.github.io/nextaskspace/docs/index.html)**
 
 | Topic              | Page                                                                                                                                                                                                                                                                                      |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
