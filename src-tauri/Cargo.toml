@@ -1,0 +1,83 @@
+[package]
+name = "nextaskspace"
+# The one place the app version lives. The app, the CLI, the installers and the
+# release tag all use it. To release: on a release/<version> branch, change it
+# here, build once so Cargo.lock follows, commit both and merge the pull request
+# into main. See .github/WORKFLOW.md.
+version = "1.0.0"
+description = "NexTaskSpace: personal offline-first multi-project task tracker"
+authors = ["smnexstudio"]
+license = "Apache-2.0"
+edition = "2024"
+default-run = "nextaskspace"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "nextaskspace_lib"
+# Desktop only: the static and dynamic library types are for mobile builds and
+# each added ~1 GB of debug output per build variant.
+crate-type = ["rlib"]
+
+# The command-line client. Same core, same database, same rules.
+[[bin]]
+name = "ntscli-task"
+path = "src/bin/ntscli-task.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.40", features = ["backup", "bundled"] }
+refinery = { version = "0.10.0", features = ["rusqlite"] }
+thiserror = "2.0.21"
+log = "0.4.35"
+sha2 = "0.11.3"
+hex = "0.4.3"
+uuid = { version = "1.29.3", features = ["v7", "serde"] }
+ts-rs = { version = "12.0.1", features = ["serde-json-impl"] }
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-log = "2.10.2"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
+zip = { version = "4.6", default-features = false, features = ["deflate-flate2-zlib-rs", "aes-crypto"] }
+pulldown-cmark = "0.13.6"
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-global-shortcut = "2.4.1"
+snow = "0.10.3"
+spake2 = "0.4.0"
+mdns-sd = "0.22.1"
+if-addrs = "0.15.0"
+getrandom = "0.4.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_Input_KeyboardAndMouse"] }
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# Build scripts run only at compile time and never ship. Leaving them
+# unstripped stops antivirus heuristics (Kaspersky on the dev machine)
+# from quarantining them mid-build.
+[profile.release.build-override]
+strip = false
+debug = true
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

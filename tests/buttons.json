@@ -1,0 +1,2733 @@
+{
+  "app | button | Hide note": {
+    "where": "note window",
+    "effects": [
+      "call:update_note"
+    ],
+    "at": {
+      "win": "note window",
+      "search": "?window=note&id=n1",
+      "mock": {},
+      "route": "",
+      "steps": []
+    }
+  },
+  "app | button | Keep above other windows": {
+    "where": "note window",
+    "effects": [
+      "call:update_note",
+      "toggle"
+    ],
+    "at": {
+      "win": "note window",
+      "search": "?window=note&id=n1",
+      "mock": {},
+      "route": "",
+      "steps": []
+    }
+  },
+  "app | button | Note options": {
+    "where": "note window",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "note window",
+      "search": "?window=note&id=n1",
+      "mock": {},
+      "route": "",
+      "steps": []
+    }
+  },
+  "app | link | Skip to content": {
+    "where": "main › today",
+    "effects": [
+      "anchor:#main"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "layer:Account | menuitem | Agents": {
+    "where": "main › today › Account",
+    "effects": [
+      "close:Account",
+      "open:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam"
+      ]
+    }
+  },
+  "layer:Account | menuitem | Backup and data": {
+    "where": "main › today › Account",
+    "effects": [
+      "close:Account",
+      "open:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam"
+      ]
+    }
+  },
+  "layer:Account | menuitem | Command line (ntscli-task)": {
+    "where": "main › today › Account",
+    "effects": [
+      "close:Account",
+      "open:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam"
+      ]
+    }
+  },
+  "layer:Account | menuitem | Keyboard shortcuts": {
+    "where": "main › today › Account",
+    "effects": [
+      "close:Account",
+      "open:Keyboard shortcuts"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam"
+      ]
+    }
+  },
+  "layer:Account | menuitem | Settings": {
+    "where": "main › today › Account",
+    "effects": [
+      "close:Account",
+      "open:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam"
+      ]
+    }
+  },
+  "layer:Account | menuitem | Sync": {
+    "where": "main › today › Account",
+    "effects": [
+      "close:Account",
+      "open:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam"
+      ]
+    }
+  },
+  "layer:Board columns | button | Add column": {
+    "where": "main › project/overview › More actions for {data} › Board columns",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}",
+        "layer:More actions for {data} | menuitem | Board columns…"
+      ]
+    }
+  },
+  "layer:Board columns | button | Cancel": {
+    "where": "main › project/overview › More actions for {data} › Board columns",
+    "effects": [
+      "close:Board columns"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}",
+        "layer:More actions for {data} | menuitem | Board columns…"
+      ]
+    }
+  },
+  "layer:Board columns | button | Save": {
+    "where": "main › project/overview › More actions for {data} › Board columns",
+    "effects": [
+      "call:save_board_columns",
+      "close:Board columns"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}",
+        "layer:More actions for {data} | menuitem | Board columns…"
+      ]
+    }
+  },
+  "layer:Close this week now? | button | Cancel": {
+    "where": "main › history › Close this week now?",
+    "effects": [
+      "close:Close this week now?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"history\"}",
+      "steps": [
+        "screen:history | button | Close this week now"
+      ]
+    }
+  },
+  "layer:Close this week now? | button | Close week": {
+    "where": "main › history › Close this week now?",
+    "effects": [
+      "call:close_week_now",
+      "close:Close this week now?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"history\"}",
+      "steps": [
+        "screen:history | button | Close this week now"
+      ]
+    }
+  },
+  "layer:Delete {data}? | button | Cancel": {
+    "where": "main › project/overview › More actions for {data} › Delete {data}?",
+    "effects": [
+      "close:Delete {data}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}",
+        "layer:More actions for {data} | menuitem | Delete project…"
+      ]
+    }
+  },
+  "layer:Delete {data}? | button | Delete project": {
+    "where": "main › project/overview › More actions for {data} › Delete {data}?",
+    "effects": [
+      "call:delete_project",
+      "close:Delete {data}?",
+      "go:today"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}",
+        "layer:More actions for {data} | menuitem | Delete project…"
+      ]
+    }
+  },
+  "layer:Delete {key}? | button | Cancel": {
+    "where": "main › parking › Delete {key}?",
+    "effects": [
+      "close:Delete {key}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"parking\"}",
+      "steps": [
+        "screen:parking | button | Delete {key}"
+      ]
+    }
+  },
+  "layer:Delete {key}? | button | Delete": {
+    "where": "main › parking › Delete {key}?",
+    "effects": [
+      "call:delete_ticket",
+      "close:Delete {key}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"parking\"}",
+      "steps": [
+        "screen:parking | button | Delete {key}"
+      ]
+    }
+  },
+  "layer:Delete {key}? | button | Delete task": {
+    "where": "main › ticket › Delete {key}?",
+    "effects": [
+      "call:delete_ticket",
+      "close:Delete {key}?",
+      "go:today"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": [
+        "screen:ticket | button | Delete task…"
+      ]
+    }
+  },
+  "layer:Edit project | button | Cancel": {
+    "where": "main › project/overview › Edit project",
+    "effects": [
+      "close:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | Edit"
+      ]
+    }
+  },
+  "layer:Edit project | button | Pick any colour": {
+    "where": "main › project/overview › Edit project",
+    "effects": [
+      "open:Pick a colour"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | Edit"
+      ]
+    }
+  },
+  "layer:Edit project | button | Save": {
+    "where": "main › project/overview › Edit project",
+    "effects": [
+      "call:update_project",
+      "close:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | Edit"
+      ]
+    }
+  },
+  "layer:Keyboard shortcuts | button | Change shortcuts": {
+    "where": "main › today › Account › Keyboard shortcuts",
+    "effects": [
+      "close:Keyboard shortcuts",
+      "open:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Keyboard shortcuts"
+      ]
+    }
+  },
+  "layer:Keyboard shortcuts | button | Close": {
+    "where": "main › today › Account › Keyboard shortcuts",
+    "effects": [
+      "close:Keyboard shortcuts"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Keyboard shortcuts"
+      ]
+    }
+  },
+  "layer:Labels | button | Done": {
+    "where": "main › project/overview › More actions for {data} › Labels",
+    "effects": [
+      "close:Labels"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}",
+        "layer:More actions for {data} | menuitem | Labels"
+      ]
+    }
+  },
+  "layer:More actions for {data} | menuitem | Archive project": {
+    "where": "main › project/overview › More actions for {data}",
+    "effects": [
+      "call:set_project_status",
+      "close:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}"
+      ]
+    }
+  },
+  "layer:More actions for {data} | menuitem | Board columns…": {
+    "where": "main › project/overview › More actions for {data}",
+    "effects": [
+      "close:More actions for {data}",
+      "open:Board columns"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}"
+      ]
+    }
+  },
+  "layer:More actions for {data} | menuitem | Delete project…": {
+    "where": "main › project/overview › More actions for {data}",
+    "effects": [
+      "close:More actions for {data}",
+      "open:Delete {data}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}"
+      ]
+    }
+  },
+  "layer:More actions for {data} | menuitem | Labels": {
+    "where": "main › project/overview › More actions for {data}",
+    "effects": [
+      "close:More actions for {data}",
+      "open:Labels"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}"
+      ]
+    }
+  },
+  "layer:More actions for {data} | menuitem | Pause project": {
+    "where": "main › project/overview › More actions for {data}",
+    "effects": [
+      "call:set_project_status",
+      "close:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": [
+        "screen:project/overview | button | More actions for {data}"
+      ]
+    }
+  },
+  "layer:More actions for {key} | menuitem | Delete…": {
+    "where": "main › inbox › More actions for {key}",
+    "effects": [
+      "close:More actions for {key}",
+      "open:Delete {key}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": [
+        "screen:inbox | button | More actions for {key}"
+      ]
+    }
+  },
+  "layer:New epic | button | Cancel": {
+    "where": "main › project/epics › New epic",
+    "effects": [
+      "close:New epic"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": [
+        "screen:project/epics | button | New epic"
+      ]
+    }
+  },
+  "layer:New epic | button | Pick any colour": {
+    "where": "main › project/epics › New epic",
+    "effects": [
+      "open:Pick a colour"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": [
+        "screen:project/epics | button | New epic"
+      ]
+    }
+  },
+  "layer:New project | button | Cancel": {
+    "where": "main › today › New project",
+    "effects": [
+      "close:New project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | Create project"
+      ]
+    }
+  },
+  "layer:New project | button | Pick any colour": {
+    "where": "main › today › New project",
+    "effects": [
+      "open:Pick a colour"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | Create project"
+      ]
+    }
+  },
+  "layer:New release | button | Cancel": {
+    "where": "main › project/releases › New release",
+    "effects": [
+      "close:New release"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"releases\"}",
+      "steps": [
+        "screen:project/releases | button | New release"
+      ]
+    }
+  },
+  "layer:New task | button | Cancel": {
+    "where": "main › today › New task",
+    "effects": [
+      "close:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "topbar | button | New task"
+      ]
+    }
+  },
+  "layer:New task | button | Create": {
+    "where": "main › today › New task",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "topbar | button | New task"
+      ]
+    }
+  },
+  "layer:New task | button | Create and open": {
+    "where": "main › today › New task",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "topbar | button | New task"
+      ]
+    }
+  },
+  "layer:Pick a colour | button | Cancel": {
+    "where": "main › today › New project › Pick a colour",
+    "effects": [
+      "close:Pick a colour"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | Create project",
+        "layer:New project | button | Pick any colour"
+      ]
+    }
+  },
+  "layer:Pick a colour | button | Use colour": {
+    "where": "main › today › New project › Pick a colour",
+    "effects": [
+      "close:Pick a colour"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | Create project",
+        "layer:New project | button | Pick any colour"
+      ]
+    }
+  },
+  "layer:Settings | button | Choose picture…": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "file-chooser"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Close settings": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "close:Settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Copy Device ID": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Dark": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:plugin:window|set_theme",
+      "call:update_settings",
+      "theme",
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Edit": {
+    "where": "main › today › Account › Keyboard shortcuts › Settings",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Keyboard shortcuts",
+        "layer:Keyboard shortcuts | button | Change shortcuts"
+      ]
+    }
+  },
+  "layer:Settings | button | Light": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:update_settings"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Open data folder": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:open_app_folder"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Open log folder": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:open_app_folder"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | System": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:plugin:window|set_theme",
+      "call:update_settings",
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | button | Try it": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:open_capture"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | switch | Close to tray": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "call:update_settings",
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | tab | Agents": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | tab | Backup and data": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | tab | Command line": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | tab | General": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | tab | Keyboard shortcuts": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "layer:Settings | tab | Sync": {
+    "where": "main › today › Account › Settings",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": [
+        "sidebar | button | S Sam",
+        "layer:Account | menuitem | Settings"
+      ]
+    }
+  },
+  "screen:board | button | Add task to In progress": {
+    "where": "main › board",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:board | button | Add task to Ready": {
+    "where": "main › board",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:board | button | Add task to Review": {
+    "where": "main › board",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:board | button | Board": {
+    "where": "main › board",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:board | button | List": {
+    "where": "main › board",
+    "effects": [
+      "go:list"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:history | button | Close this week now": {
+    "where": "main › history",
+    "effects": [
+      "open:Close this week now?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"history\"}",
+      "steps": []
+    }
+  },
+  "screen:history | button | Export week": {
+    "where": "main › history",
+    "effects": [
+      "call:plugin:dialog|save"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"history\"}",
+      "steps": []
+    }
+  },
+  "screen:history | button | Reopen": {
+    "where": "main › history",
+    "effects": [
+      "call:reopen_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"history\"}",
+      "steps": []
+    }
+  },
+  "screen:history | button | {data}": {
+    "where": "main › history",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"history\"}",
+      "steps": []
+    }
+  },
+  "screen:inbox | button | More actions for {key}": {
+    "where": "main › inbox",
+    "effects": [
+      "open:More actions for {key}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": []
+    }
+  },
+  "screen:inbox | button | Move {key} to Backlog": {
+    "where": "main › inbox",
+    "effects": [
+      "call:move_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": []
+    }
+  },
+  "screen:inbox | button | Move {key} to Ready": {
+    "where": "main › inbox",
+    "effects": [
+      "call:move_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": []
+    }
+  },
+  "screen:inbox | button | Park {key}": {
+    "where": "main › inbox",
+    "effects": [
+      "call:update_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": []
+    }
+  },
+  "screen:inbox | button | Quick capture": {
+    "where": "main › inbox",
+    "effects": [
+      "call:open_capture"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": []
+    }
+  },
+  "screen:inbox | button | {data}": {
+    "where": "main › inbox",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"inbox\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | All": {
+    "where": "main › list",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | Done": {
+    "where": "main › list",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | Due": {
+    "where": "main › list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | Estimate": {
+    "where": "main › list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | Open": {
+    "where": "main › list",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | Priority": {
+    "where": "main › list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | Status": {
+    "where": "main › list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list | button | {data}": {
+    "where": "main › list",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | All": {
+    "where": "main › list/overdue",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Clear filters": {
+    "where": "main › list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Done": {
+    "where": "main › list/overdue",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Due": {
+    "where": "main › list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Estimate": {
+    "where": "main › list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Open": {
+    "where": "main › list/overdue",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Priority": {
+    "where": "main › list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | Status": {
+    "where": "main › list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/overdue | button | {data}": {
+    "where": "main › list/overdue",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | All": {
+    "where": "main › list/week",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Clear filters": {
+    "where": "main › list/week",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Done": {
+    "where": "main › list/week",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Due": {
+    "where": "main › list/week",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Estimate": {
+    "where": "main › list/week",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Open": {
+    "where": "main › list/week",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Priority": {
+    "where": "main › list/week",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | Status": {
+    "where": "main › list/week",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:list/week | button | {data}": {
+    "where": "main › list/week",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"list\",\"due\":\"week\"}",
+      "steps": []
+    }
+  },
+  "screen:notes | button | Back to Today": {
+    "where": "main › notes",
+    "effects": [
+      "go:today"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"notes\"}",
+      "steps": []
+    }
+  },
+  "screen:notes | button | Hide all": {
+    "where": "main › notes",
+    "effects": [
+      "call:hide_all_notes"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"notes\"}",
+      "steps": []
+    }
+  },
+  "screen:notes | button | Hide {data} from the desktop": {
+    "where": "main › notes",
+    "effects": [
+      "call:update_note"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"notes\"}",
+      "steps": []
+    }
+  },
+  "screen:notes | button | Keep above other windows": {
+    "where": "main › notes",
+    "effects": [
+      "call:update_note",
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"notes\"}",
+      "steps": []
+    }
+  },
+  "screen:notes | button | New note": {
+    "where": "main › notes",
+    "effects": [
+      "call:create_note"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"notes\"}",
+      "steps": []
+    }
+  },
+  "screen:notes | button | Note options": {
+    "where": "main › notes",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"notes\"}",
+      "steps": []
+    }
+  },
+  "screen:parking | button | Delete {key}": {
+    "where": "main › parking",
+    "effects": [
+      "open:Delete {key}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"parking\"}",
+      "steps": []
+    }
+  },
+  "screen:parking | button | Unpark {key}": {
+    "where": "main › parking",
+    "effects": [
+      "call:update_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"parking\"}",
+      "steps": []
+    }
+  },
+  "screen:parking | button | {data}": {
+    "where": "main › parking",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"parking\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Add task to In progress": {
+    "where": "main › project/board",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Add task to Ready": {
+    "where": "main › project/board",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Add task to Review": {
+    "where": "main › project/board",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Edit": {
+    "where": "main › project/board",
+    "effects": [
+      "open:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Epic": {
+    "where": "main › project/board",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | More actions for {data}": {
+    "where": "main › project/board",
+    "effects": [
+      "open:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | None": {
+    "where": "main › project/board",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Priority": {
+    "where": "main › project/board",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/board | button | Type": {
+    "where": "main › project/board",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"board\"}",
+      "steps": []
+    }
+  },
+  "screen:project/epics | button | Active #": {
+    "where": "main › project/epics",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": []
+    }
+  },
+  "screen:project/epics | button | Done #": {
+    "where": "main › project/epics",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": []
+    }
+  },
+  "screen:project/epics | button | Edit": {
+    "where": "main › project/epics",
+    "effects": [
+      "open:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": []
+    }
+  },
+  "screen:project/epics | button | More actions for {data}": {
+    "where": "main › project/epics",
+    "effects": [
+      "open:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": []
+    }
+  },
+  "screen:project/epics | button | New epic": {
+    "where": "main › project/epics",
+    "effects": [
+      "open:New epic"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"epics\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | Due": {
+    "where": "main › project/list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | Edit": {
+    "where": "main › project/list",
+    "effects": [
+      "open:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | Estimate": {
+    "where": "main › project/list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | More actions for {data}": {
+    "where": "main › project/list",
+    "effects": [
+      "open:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | Move {key} to Ready": {
+    "where": "main › project/list",
+    "effects": [
+      "call:move_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | Priority": {
+    "where": "main › project/list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | Status": {
+    "where": "main › project/list",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list | button | {data}": {
+    "where": "main › project/list",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Clear filters": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Due": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Edit": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "open:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Estimate": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | More actions for {data}": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "open:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Move {key} to Ready": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "call:move_ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Priority": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | Status": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/list/overdue | button | {data}": {
+    "where": "main › project/list/overdue",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"list\",\"due\":\"overdue\"}",
+      "steps": []
+    }
+  },
+  "screen:project/overview | button | # due this week": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:project/list/overdue"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "screen:project/overview | button | Add to Today": {
+    "where": "main › project/overview",
+    "effects": [
+      "call:plan_add"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "screen:project/overview | button | All epics": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:project/epics"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "screen:project/overview | button | Edit": {
+    "where": "main › project/overview",
+    "effects": [
+      "open:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "screen:project/overview | button | More actions for {data}": {
+    "where": "main › project/overview",
+    "effects": [
+      "open:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "screen:project/overview | button | Open task": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "screen:project/releases | button | Edit": {
+    "where": "main › project/releases",
+    "effects": [
+      "open:Edit project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"releases\"}",
+      "steps": []
+    }
+  },
+  "screen:project/releases | button | More actions for {data}": {
+    "where": "main › project/releases",
+    "effects": [
+      "open:More actions for {data}"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"releases\"}",
+      "steps": []
+    }
+  },
+  "screen:project/releases | button | New release": {
+    "where": "main › project/releases",
+    "effects": [
+      "open:New release"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"releases\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Add": {
+    "where": "main › ticket",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Add a comment": {
+    "where": "main › ticket",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Attach": {
+    "where": "main › ticket",
+    "effects": [
+      "call:plugin:dialog|open"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Copy ID": {
+    "where": "main › ticket",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Delete task…": {
+    "where": "main › ticket",
+    "effects": [
+      "open:Delete {key}?"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Edit": {
+    "where": "main › ticket",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | No description yet. Add one": {
+    "where": "main › ticket",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | button | Open {data}": {
+    "where": "main › ticket",
+    "effects": [
+      "go:project/board"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | switch | Blocked": {
+    "where": "main › ticket",
+    "effects": [
+      "call:update_ticket",
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | switch | Parked": {
+    "where": "main › ticket",
+    "effects": [
+      "call:update_ticket",
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | tab | Comments #": {
+    "where": "main › ticket",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:ticket | tab | History #": {
+    "where": "main › ticket",
+    "effects": [
+      "toggle"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"ticket\",\"id\":\"t101\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | # due this week": {
+    "where": "main › today",
+    "effects": [
+      "go:list/week"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | # overdue": {
+    "where": "main › today",
+    "effects": [
+      "go:list/overdue"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | Add from board": {
+    "where": "main › today",
+    "effects": [
+      "go:board"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | Add {key} to focus": {
+    "where": "main › today",
+    "effects": [
+      "call:plan_add"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | Plan the day": {
+    "where": "main › today",
+    "effects": [
+      "scroll"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | Remove {key} from today": {
+    "where": "main › today",
+    "effects": [
+      "call:plan_remove"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "screen:today | button | {data}": {
+    "where": "main › today",
+    "effects": [
+      "go:ticket"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | All projects": {
+    "where": "main › today",
+    "effects": [
+      "go:board"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | B {data} #": {
+    "where": "main › today",
+    "effects": [
+      "go:project/overview"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Backlog #": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:project/list"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Board": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:project/board"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Create project": {
+    "where": "main › today",
+    "effects": [
+      "open:New project"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Epics": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:project/epics"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Hide {data} links": {
+    "where": "main › project/overview",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | History": {
+    "where": "main › today",
+    "effects": [
+      "go:history"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Inbox #": {
+    "where": "main › today",
+    "effects": [
+      "go:inbox"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Notes #/#": {
+    "where": "main › today",
+    "effects": [
+      "go:notes"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Overview": {
+    "where": "main › project/overview",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Parking lot #": {
+    "where": "main › today",
+    "effects": [
+      "go:parking"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Releases": {
+    "where": "main › project/overview",
+    "effects": [
+      "go:project/releases"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | S Sam": {
+    "where": "main › today",
+    "effects": [
+      "open:Account"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Show {data} links": {
+    "where": "main › today",
+    "effects": [
+      "change"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | Today": {
+    "where": "main › today",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | W {data}": {
+    "where": "main › project/overview",
+    "effects": [
+      "current"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "sidebar | button | W {data} #": {
+    "where": "main › today",
+    "effects": [
+      "go:project/overview"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "titlebar | button | Close": {
+    "where": "main › today",
+    "effects": [
+      "call:plugin:window|close"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "titlebar | button | Maximize": {
+    "where": "main › today",
+    "effects": [
+      "call:plugin:window|toggle_maximize"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "titlebar | button | Minimize": {
+    "where": "main › today",
+    "effects": [
+      "call:plugin:window|minimize"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "topbar | button | New task": {
+    "where": "main › today",
+    "effects": [
+      "open:New task"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "topbar | button | Search tasks and ideas": {
+    "where": "main › today",
+    "effects": [
+      "open:Command palette"
+    ],
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"today\"}",
+      "steps": []
+    }
+  },
+  "topbar | button | {data}": {
+    "where": "main › project/overview",
+    "effects": [
+      "none"
+    ],
+    "why": "On a project page, the project crumb goes to the project home: this page.",
+    "at": {
+      "win": "main",
+      "search": "",
+      "mock": {},
+      "route": "{\"name\":\"project\",\"id\":\"p1\",\"view\":\"overview\"}",
+      "steps": []
+    }
+  },
+  "welcome | button | Dark": {
+    "where": "welcome",
+    "effects": [
+      "call:plugin:window|set_theme",
+      "call:update_settings",
+      "theme",
+      "toggle"
+    ],
+    "at": {
+      "win": "welcome",
+      "search": "",
+      "mock": {
+        "welcome": true
+      },
+      "route": "",
+      "steps": []
+    }
+  },
+  "welcome | button | Get started": {
+    "where": "welcome",
+    "effects": [
+      "call:update_settings"
+    ],
+    "at": {
+      "win": "welcome",
+      "search": "",
+      "mock": {
+        "welcome": true
+      },
+      "route": "",
+      "steps": []
+    }
+  },
+  "welcome | button | Light": {
+    "where": "welcome",
+    "effects": [
+      "call:update_settings"
+    ],
+    "at": {
+      "win": "welcome",
+      "search": "",
+      "mock": {
+        "welcome": true
+      },
+      "route": "",
+      "steps": []
+    }
+  },
+  "welcome | button | System": {
+    "where": "welcome",
+    "effects": [
+      "call:plugin:window|set_theme",
+      "call:update_settings",
+      "toggle"
+    ],
+    "at": {
+      "win": "welcome",
+      "search": "",
+      "mock": {
+        "welcome": true
+      },
+      "route": "",
+      "steps": []
+    }
+  }
+}

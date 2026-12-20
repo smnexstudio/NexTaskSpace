@@ -1,0 +1,26 @@
+# Runs the tests (tests.yml) on every pull request into main, and posts the
+# results as one comment on the pull request. Branch protection on main should
+# require the "CI / Tests" check, so a pull request can't merge until it passes.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the run still going for the old one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: CI
+    permissions:
+      contents: read
+      pull-requests: write # the results comment
+    uses: ./.github/workflows/tests.yml

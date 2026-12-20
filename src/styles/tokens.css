@@ -1,0 +1,98 @@
+/* Design tokens (design option G), plus named tokens for the
+   hex values the artboards used inline, so dark mode can override them. */
+:root {
+  /* Light theme: "Indigo mist", a faint tint of the accent so the page
+     isn't stark white and cards stand out from the background. */
+  --bg: #eef0f7;
+  --surface: #fcfcff;
+  --sunken: #e5e7f2;
+  --line: #d9dcea;
+  --line-strong: #c9cddd;
+  --text: #18181b;
+  --muted: #5c5c63;
+  --faint: #66666e;
+  --accent: #4b4fd8;
+  --accent-ink: #3438b8;
+  --accent-soft: #dfe0fa;
+  --ok: #17744b;
+  --ok-soft: #e5f3eb;
+  --warn: #9a4d00;
+  --warn-soft: #fcefdf;
+  --bad: #bb2f0a;
+  --bad-soft: #fcebe6;
+  --info: #0b5fbd;
+  --info-soft: #e6effb;
+
+  /* Inline values from the artboards. */
+  --panel: #f5f6fb; /* toolbars, inset boxes, read-only inputs */
+  --aside: #f7f8fc; /* ticket properties column */
+  --kcol: #e4e6f1; /* board column */
+  --paused: #8a8a91; /* paused project square, toggle off */
+  --code-bg: #18181b;
+  --code-bar: #27272b;
+  --code-text: #f4f4f5;
+  --hover: rgba(24, 24, 27, 0.05);
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --scrim: rgba(24, 24, 27, 0.32); /* behind dialogs */
+
+  /* Text on filled buttons and chips, and their hover fills. */
+  --on-text: #ffffff;
+  --on-accent: #ffffff;
+  --on-bad: #ffffff;
+  --text-strong: #000000;
+  --bad-strong: #9a2608;
+  --bad-line: #efc3b6; /* blocked card border */
+
+  --font-sans: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+
+  color-scheme: light;
+}
+
+/* Dark theme. Set on <html data-theme="dark"> by lib/theme.ts, which also
+   resolves "system" from the Windows setting. Same roles as above; fills
+   that carry text get lighter, so their text turns dark. */
+:root[data-theme="dark"] {
+  --bg: #111113;
+  --surface: #1a1a1d;
+  --sunken: #141416;
+  --line: #2b2b30;
+  --line-strong: #3b3b42;
+  --text: #ececef;
+  --muted: #a4a4ac;
+  --faint: #8e8e97;
+  --accent: #8d91f6;
+  --accent-ink: #a9acf9;
+  --accent-soft: #25264a;
+  --ok: #5fd39b;
+  --ok-soft: #13301f;
+  --warn: #f1aa5f;
+  --warn-soft: #36250f;
+  --bad: #f68b70;
+  --bad-soft: #3b1b13;
+  --info: #72b0f6;
+  --info-soft: #142b46;
+
+  --panel: #161618;
+  --aside: #161618;
+  --kcol: #151517;
+  --paused: #6e6e76;
+  --code-bg: #0c0c0d;
+  --code-bar: #1f1f22;
+  --code-text: #f4f4f5;
+  --hover: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --on-text: #18181b;
+  --on-accent: #12133a;
+  --on-bad: #2c0d05;
+  --text-strong: #ffffff;
+  --bad-strong: #ffa38c;
+  --bad-line: #6e3121;
+
+  color-scheme: dark;
+}

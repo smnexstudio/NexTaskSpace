@@ -1,0 +1,256 @@
+# Builds NexTaskSpace for Windows and Linux. See .github/WORKFLOW.md for the
+# whole flow.
+#
+# - Merge a pull request into main that changes the version in
+#   src-tauri/Cargo.toml (a release/x.y.z branch): the tests run, then the run
+#   waits for your approval (the "release" environment). Once approved, the
+#   installers are built and put on a DRAFT GitHub release for vx.y.z with
+#   SHA256SUMS. Review it and publish it by hand; publishing creates the tag.
+# - Run it by hand (Actions › Release › Run workflow): the same tests and build,
+#   with no approval and no release. The files are kept as workflow artifacts,
+#   to try a build without releasing.
+#
+# Windows signing (optional, free for open source via SignPath Foundation):
+#   once the project is accepted at https://signpath.org, add
+#   - repository variable  SIGNPATH_ORGANIZATION_ID  (Settings › Secrets and variables › Actions › Variables)
+#   - repository secret    SIGNPATH_API_TOKEN
+#   and, if they differ from the defaults below, the variables
+#   SIGNPATH_PROJECT_SLUG and SIGNPATH_POLICY_SLUG. Until then the Windows
+#   installer is released unsigned.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [src-tauri/Cargo.toml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  LINUX_DEPS: >-
+    build-essential pkg-config file xdg-utils
+    libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+    libssl-dev libxdo-dev patchelf rpm
+
+jobs:
+  # Decides whether this push is a release: the version in Cargo.toml changed
+  # and no tag for it exists yet. Other changes to Cargo.toml (dependencies)
+  # stop here.
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: v
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          read_version() { sed -n 's/^version = "\(.*\)"/\1/p' | head -1; }
+          version=$(read_version < src-tauri/Cargo.toml)
+          release=false
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            before=""
+            if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              before=$(git show "$BEFORE:src-tauri/Cargo.toml" | read_version)
+            fi
+            if [ "$version" = "$before" ]; then
+              echo "The version is still $version: not a release."
+            elif git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+              echo "::warning::v$version is already released. Raise the version in src-tauri/Cargo.toml to release again."
+            else
+              echo "The version changed from ${before:-nothing} to $version: release v$version."
+              release=true
+            fi
+          else
+            echo "Run by hand: a test build of $version, not a release."
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: Release
+    needs: version
+    if: needs.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/tests.yml
+
+  # Pauses the run until someone listed as a reviewer of the "release"
+  # environment approves it (Settings › Environments › release).
+  approve:
+    name: Approve release v${{ needs.version.outputs.version }}
+    needs: [version, tests]
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - run: echo "Release v${{ needs.version.outputs.version }} approved. Building."
+
+  build:
+    name: Build (${{ matrix.name }})
+    needs: [version, tests, approve]
+    # A release needs the approval; a run by hand skips it.
+    if: >-
+      always() && needs.tests.result == 'success' &&
+      (needs.approve.result == 'success' || github.event_name == 'workflow_dispatch')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-latest
+            bundles: nsis
+          - name: linux
+            # The oldest supported Ubuntu, so the .deb and AppImage run on as
+            # many distributions as possible.
+            os: ubuntu-22.04
+            bundles: deb,rpm,appimage
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends $LINUX_DEPS
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: release
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        shell: bash
+        env:
+          # The AppImage tools work without FUSE, and stripping breaks them.
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          NO_STRIP: "true"
+        run: pnpm tauri build --bundles ${{ matrix.bundles }}
+
+      - name: Collect files
+        shell: bash
+        run: |
+          mkdir -p dist-release
+          find src-tauri/target/release/bundle \
+            \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' -o -name 'NexTaskSpace*.AppImage' \) \
+            -exec cp {} dist-release/ \;
+          ls -la dist-release
+          test -n "$(ls dist-release)"
+
+      - name: Upload unsigned files
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}-unsigned
+          path: dist-release/*
+          if-no-files-found: error
+
+      # Off until SIGNPATH_ORGANIZATION_ID is set (see the top of this file).
+      - name: Sign the installer (SignPath)
+        if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'nextaskspace' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist-release
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: dist-release/*
+          if-no-files-found: error
+
+  release:
+    name: Draft release
+    needs: [version, build]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the draft release
+      id-token: write # build attestations
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "{windows,linux}"
+          merge-multiple: true
+          path: files
+
+      - name: Checksums
+        working-directory: files
+        run: |
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+
+      # Free for public repositories: lets anyone check a file was built here
+      # with `gh attestation verify <file> --repo <owner>/<repo>`.
+      - name: Build attestations
+        if: github.event.repository.private == false
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            files/*.exe
+            files/*.deb
+            files/*.rpm
+            files/*.AppImage
+
+      - name: Keep the files of a test run
+        if: needs.version.outputs.release != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextaskspace-${{ needs.version.outputs.version }}-${{ github.sha }}
+          path: files/*
+
+      # A draft has no tag yet: GitHub creates v<version> on this commit when
+      # you publish the release.
+      - name: Draft the GitHub release
+        if: needs.version.outputs.release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: v${{ needs.version.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: NexTaskSpace v${{ needs.version.outputs.version }}
+          generate_release_notes: true
+          files: files/*
+          body: |
+            ## Install
+
+            | System | File |
+            |---|---|
+            | Windows 10 and 11 | `NexTaskSpace_*_x64-setup.exe` |
+            | Ubuntu, Debian, Mint | `NexTaskSpace_*_amd64.deb`: `sudo apt install ./NexTaskSpace_*.deb` |
+            | Fedora, openSUSE | `NexTaskSpace-*.x86_64.rpm`: `sudo dnf install ./NexTaskSpace-*.rpm` |
+            | Any other Linux | `NexTaskSpace_*_amd64.AppImage`: `chmod +x`, then run it |
+
+            If Windows says **"Windows protected your PC"**, choose **More info › Run anyway**: the installer is not code-signed yet.
+            Check a download with `SHA256SUMS`, or with `gh attestation verify <file> --repo ${{ github.repository }}`.
