@@ -64,10 +64,13 @@ pull-request integration, a cloud service, and any team features.
 
 ## Screenshots
 
-| The board | A task |
-| --- | --- |
-| ![The all-projects board: Ready, In progress with its WIP limit, Review and Done this week](.github/assets/board.png) | ![A task with a table in its description, labels, a release and comments from an AI agent](.github/assets/task.png) |
-| **The board.** Every active project on one Kanban board, with a WIP limit on In progress. | **A task.** Rich-text descriptions, labels, epics, releases, comments and a full change history. |
+![The all-projects board: Ready, In progress with its WIP limit, Review and Done this week](.github/assets/board.png)
+
+**The board.** Every active project on one Kanban board, with a WIP limit on In progress.
+
+![A task with a table in its description, labels, a release and comments from an AI agent](.github/assets/task.png)
+
+**A task.** Rich-text descriptions, labels, epics, releases, comments and a full change history.
 
 ![Settings › Agents: set up an AI agent with one command, and undo any change it made](.github/assets/agents.png)
 
