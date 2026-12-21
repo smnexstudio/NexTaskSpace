@@ -245,6 +245,14 @@ pub fn list_on(conn: &Connection, f: &TicketFilter, today: &str) -> AppResult<Ve
         Some(DueFilter::NoDate) => clauses.push("t.due_date IS NULL".into()),
         None => {}
     }
+    if let Some(from) = f.due_from.as_deref().filter(|d| !d.is_empty()) {
+        clauses.push("t.due_date >= ?".into());
+        params.push(SqlValue::Text(from.to_string()));
+    }
+    if let Some(to) = f.due_to.as_deref().filter(|d| !d.is_empty()) {
+        clauses.push("t.due_date IS NOT NULL AND t.due_date <= ?".into());
+        params.push(SqlValue::Text(to.to_string()));
+    }
     let limit = f.limit.unwrap_or(2000).min(5000);
     let extra = format!(
         "AND {} ORDER BY t.position, t.created_at LIMIT {limit}",

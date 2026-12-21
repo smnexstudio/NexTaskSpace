@@ -16,6 +16,8 @@ import type { RestorePreview } from "./bindings/RestorePreview";
 import type { StorageInfo } from "./bindings/StorageInfo";
 import type { Attachment } from "./bindings/Attachment";
 import type { BoardSetup } from "./bindings/BoardSetup";
+import type { CalendarView } from "./bindings/CalendarView";
+import type { ReportView } from "./bindings/ReportView";
 import type { SaveBoardSetup } from "./bindings/SaveBoardSetup";
 import type { Comment } from "./bindings/Comment";
 import type { Counts } from "./bindings/Counts";
@@ -198,6 +200,9 @@ export const api = {
   getProfilePicture: () => call<string | null>("get_profile_picture"),
   setProfilePicture: (dataUrl: string | null) => call<string | null>("set_profile_picture", { dataUrl }),
 
+  calendar: (from: string, to: string, projectId?: string | null) =>
+    call<CalendarView>("calendar", { from, to, projectId: projectId ?? null }),
+  report: (weeks: number, projectId?: string | null) => call<ReportView>("report", { weeks, projectId: projectId ?? null }),
   getToday: () => call<TodayView>("get_today"),
   planAdd: (ticketId: string) => call<void>("plan_add", { ticketId }),
   planRemove: (ticketId: string) => call<void>("plan_remove", { ticketId }),

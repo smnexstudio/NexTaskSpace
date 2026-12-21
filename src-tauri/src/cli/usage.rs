@@ -5,10 +5,12 @@ pub const USAGE: &str = "ntscli-task: NexTaskSpace from the command line
 Read (add --json for JSON):
   ntscli-task projects
   ntscli-task list [--project KEY] [--status S]... [--due overdue|week|has_date|no_date] [--parked] [--limit N]
+                  [--due-from YYYY-MM-DD] [--due-to YYYY-MM-DD]
   ntscli-task search \"<text>\" [--project KEY] [--limit N]
   ntscli-task show <KEY>
   ntscli-task history <KEY>
   ntscli-task today
+  ntscli-task report [--weeks N] [--project KEY]   Done per week, plan hit rate, on time, oldest open
   ntscli-task labels <PROJECT>
 
 Change:

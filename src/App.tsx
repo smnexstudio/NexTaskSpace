@@ -20,6 +20,8 @@ import { applyDataChanged } from "./store/live";
 import type { DataChanged } from "./bindings/DataChanged";
 import { InboxScreen, ParkingScreen } from "./screens/TriageScreens";
 import { TodayScreen } from "./screens/TodayScreen";
+import { CalendarScreen } from "./screens/CalendarScreen";
+import { ReportsScreen } from "./screens/ReportsScreen";
 import { SettingsDialog } from "./screens/SettingsScreen";
 import { TicketScreen } from "./screens/TicketScreen";
 import { WelcomeScreen } from "./screens/WelcomeScreen";
@@ -47,6 +49,10 @@ function Screen({ route }: { route: Route }) {
       return <HistoryScreen />;
     case "notes":
       return <NotesScreen />;
+    case "calendar":
+      return <CalendarScreen />;
+    case "reports":
+      return <ReportsScreen />;
     case "project":
       switch (route.view) {
         case "overview":
@@ -65,6 +71,10 @@ function Screen({ route }: { route: Route }) {
           );
         case "board":
           return <BoardScreen key={route.id} projectId={route.id} />;
+        case "calendar":
+          return <CalendarScreen key={route.id} projectId={route.id} />;
+        case "reports":
+          return <ReportsScreen key={route.id} projectId={route.id} />;
         default:
           return (
             <ListScreen
@@ -97,6 +107,8 @@ const GO: Record<string, Route> = {
   "go.list": { name: "list" },
   "go.overdue": { name: "list", due: "overdue" },
   "go.week": { name: "list", due: "week" },
+  "go.calendar": { name: "calendar" },
+  "go.reports": { name: "reports" },
 };
 
 /** What each app-wide shortcut does (keys from lib/shortcuts, which you can change). */

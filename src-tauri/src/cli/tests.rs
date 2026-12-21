@@ -890,3 +890,37 @@ fn status_text_names_the_board_column() {
         format!("{} · Waiting", with_column.status.as_str())
     );
 }
+
+#[test]
+fn report_and_due_range() {
+    let db = setup();
+    cli(&db, &["add", "PG", "Early", "--due", "2026-12-01"]);
+    cli(&db, &["add", "PG", "Late", "--due", "2026-12-31"]);
+    cli(&db, &["add", "PG", "Shipped"]);
+    cli(&db, &["move", "PG-3", "done"]);
+
+    let (code, out, _) = cli(
+        &db,
+        &["list", "--due-from", "2026-12-15", "--due-to", "2026-12-31"],
+    );
+    assert_eq!(code, EXIT_OK);
+    assert!(out.contains("PG-2") && !out.contains("PG-1"), "{out}");
+    let (code, _, err) = cli(&db, &["list", "--due-from", "15 Dec"]);
+    assert_ne!(code, EXIT_OK);
+    assert!(err.contains("--due-from"), "{err}");
+
+    let (code, out, _) = cli(&db, &["report", "--weeks", "4"]);
+    assert_eq!(code, EXIT_OK);
+    assert!(
+        out.starts_with("Last 4 weeks, all projects\nDone 1, created 3"),
+        "{out}"
+    );
+    let (_, out, _) = cli(&db, &["report", "--project", "pg", "--json"]);
+    let v: Value = serde_json::from_str(&out).unwrap();
+    assert_eq!(v["weeks"].as_array().unwrap().len(), 12);
+    assert_eq!(v["done"], 1);
+    assert_eq!(v["open_count"], 2);
+    assert_eq!(v["oldest"][0]["key"], "PG-1");
+    let (code, _, _) = cli(&db, &["report", "--weeks", "0"]);
+    assert_ne!(code, EXIT_OK);
+}

@@ -2029,3 +2029,187 @@ fn suggestions_rank_overdue_then_soon_then_priority() {
         ]
     );
 }
+
+fn due_on(db: &Db, id: &str, due: &str) {
+    set_due(db, id, Some(due));
+}
+
+#[test]
+fn due_from_and_due_to_narrow_the_list() {
+    let db = Db::open_in_memory().unwrap();
+    let pg = project(&db, "PG");
+    let early = ticket(&db, &pg.id, "early");
+    let mid = ticket(&db, &pg.id, "mid");
+    let late = ticket(&db, &pg.id, "late");
+    ticket(&db, &pg.id, "no date");
+    due_on(&db, &early.id, "2026-12-01");
+    due_on(&db, &mid.id, "2026-12-15");
+    due_on(&db, &late.id, "2026-12-31");
+    let keys = |from: Option<&str>, to: Option<&str>| -> Vec<String> {
+        db.read(|c| {
+            query::list(
+                c,
+                &TicketFilter {
+                    due_from: from.map(Into::into),
+                    due_to: to.map(Into::into),
+                    ..Default::default()
+                },
+            )
+        })
+        .unwrap()
+        .into_iter()
+        .map(|t| t.title)
+        .collect()
+    };
+    assert_eq!(keys(Some("2026-12-10"), Some("2026-12-20")), vec!["mid"]);
+    assert_eq!(keys(Some("2026-12-15"), None), vec!["mid", "late"]);
+    assert_eq!(keys(None, Some("2026-12-15")), vec!["early", "mid"]);
+}
+
+#[test]
+fn calendar_places_tasks_releases_and_plans() {
+    let db = Db::open_in_memory().unwrap();
+    let pg = project(&db, "PG");
+    let today = local_today();
+    let (from, to) = (today::add_days(&today, -3), today::add_days(&today, 10));
+
+    let soon = ticket(&db, &pg.id, "due soon");
+    due_on(&db, &soon.id, &today::add_days(&today, 2));
+    let outside = ticket(&db, &pg.id, "due later");
+    due_on(&db, &outside.id, &today::add_days(&today, 40));
+    let late = ticket(&db, &pg.id, "overdue");
+    due_on(&db, &late.id, &today::add_days(&today, -1));
+    let parked = ticket(&db, &pg.id, "parked");
+    due_on(&db, &parked.id, &today::add_days(&today, 1));
+    db.write(&me(), |w| {
+        tickets::update(
+            w,
+            &parked.id,
+            TicketPatch {
+                parked: Some(true),
+                ..Default::default()
+            },
+        )
+    })
+    .unwrap();
+    ticket(&db, &pg.id, "someday");
+    let finished = ticket(&db, &pg.id, "finished");
+    db.write(&me(), |w| today::plan_add(w, &today, &finished.id))
+        .unwrap();
+    move_to(&db, &finished.id, TicketStatus::Done, true).unwrap();
+    db.write(&me(), |w| {
+        releases::create(
+            w,
+            NewRelease {
+                project_id: pg.id.clone(),
+                name: "1.0".into(),
+                due_date: Some(today::add_days(&today, 5)),
+            },
+        )
+    })
+    .unwrap();
+
+    let v = db
+        .read(|c| calendar::view(c, &from, &to, None, &today))
+        .unwrap();
+    let titles = |l: &[TicketSummary]| l.iter().map(|t| t.title.clone()).collect::<Vec<_>>();
+    assert_eq!(titles(&v.due), vec!["overdue", "due soon"]);
+    assert_eq!(titles(&v.overdue), vec!["overdue"]);
+    assert_eq!(titles(&v.done), vec!["finished"]);
+    assert!(titles(&v.no_date).contains(&"someday".to_string()));
+    assert!(!titles(&v.no_date).contains(&"parked".to_string()));
+    assert_eq!(v.releases.len(), 1);
+    assert_eq!(v.releases[0].date, today::add_days(&today, 5));
+    assert!(!v.releases[0].shipped);
+    assert_eq!(
+        v.plan_days,
+        vec![PlanDay {
+            date: today.clone(),
+            planned: 1,
+            done: 1
+        }]
+    );
+
+    // One project only, and range checks.
+    let other = project(&db, "HC");
+    let none = db
+        .read(|c| calendar::view(c, &from, &to, Some(&other.id), &today))
+        .unwrap();
+    assert!(none.due.is_empty() && none.overdue.is_empty() && none.releases.is_empty());
+    assert!(
+        db.read(|c| calendar::view(c, &to, &from, None, &today))
+            .is_err()
+    );
+    assert!(
+        db.read(|c| calendar::view(c, "2026-01-01", "2026-12-31", None, &today))
+            .is_err()
+    );
+    assert!(
+        db.read(|c| calendar::view(c, "1 Dec", &to, None, &today))
+            .is_err()
+    );
+}
+
+#[test]
+fn report_counts_weeks_shares_and_old_tasks() {
+    let db = Db::open_in_memory().unwrap();
+    let pg = project(&db, "PG");
+    let hc = project(&db, "HC");
+    let today = local_today();
+
+    let on_time = ticket(&db, &pg.id, "on time");
+    due_on(&db, &on_time.id, &today);
+    db.write(&me(), |w| {
+        tickets::update(
+            w,
+            &on_time.id,
+            TicketPatch {
+                estimate_minutes: Some(Some(90)),
+                ..Default::default()
+            },
+        )
+    })
+    .unwrap();
+    move_to(&db, &on_time.id, TicketStatus::Done, true).unwrap();
+    let late = ticket(&db, &pg.id, "late");
+    due_on(&db, &late.id, &today::add_days(&today, -1));
+    move_to(&db, &late.id, TicketStatus::Done, true).unwrap();
+    let other = ticket(&db, &hc.id, "other project");
+    move_to(&db, &other.id, TicketStatus::Done, true).unwrap();
+    let dropped = ticket(&db, &hc.id, "dropped");
+    move_to(&db, &dropped.id, TicketStatus::Cancelled, true).unwrap();
+    ticket(&db, &pg.id, "still open");
+
+    let v = db
+        .read(|c| reports::view(c, 4, None, &today, crate::db::now_ms()))
+        .unwrap();
+    assert_eq!(v.weeks.len(), 4);
+    let week = v.weeks.last().unwrap();
+    assert_eq!(week.start, overview::week_start(&today));
+    assert_eq!(week.created, 5);
+    assert_eq!(week.done, 3);
+    assert_eq!((week.done_with_due, week.done_on_time), (2, 1));
+    assert_eq!(week.open_at_end, 1);
+    assert_eq!(v.open_count, 1);
+    assert_eq!(v.by_project[0].name, "Project PG");
+    assert_eq!((v.by_project[0].tasks, v.by_project[0].minutes), (2, 90));
+    assert_eq!(v.by_project[1].tasks, 1);
+    assert_eq!(
+        v.by_epic,
+        vec![ReportShare {
+            id: String::new(),
+            name: "No epic".into(),
+            color: None,
+            tasks: 3,
+            minutes: 90,
+        }]
+    );
+    assert_eq!(v.oldest.len(), 1);
+    assert_eq!(v.old_count, 0);
+
+    let one = db
+        .read(|c| reports::view(c, 4, Some(&hc.id), &today, crate::db::now_ms()))
+        .unwrap();
+    assert_eq!(one.weeks.last().unwrap().done, 1);
+    assert!(db.read(|c| reports::view(c, 0, None, &today, 0)).is_err());
+}

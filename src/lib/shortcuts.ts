@@ -40,6 +40,8 @@ export const SHORTCUTS: ShortcutDef[] = [
   { id: "go.list", label: "All tasks", group: "Anywhere in the app", keys: "Alt+5", find: "go list" },
   { id: "go.overdue", label: "Overdue tasks, active projects", group: "Anywhere in the app", keys: "Alt+6", find: "go due" },
   { id: "go.week", label: "Due this week, active projects", group: "Anywhere in the app", keys: "Alt+7", find: "go due" },
+  { id: "go.calendar", label: "Calendar", group: "Anywhere in the app", keys: "Alt+8", find: "go dates due month week" },
+  { id: "go.reports", label: "Reports", group: "Anywhere in the app", keys: "Alt+9", find: "go charts stats" },
   { id: "back", label: "Back", group: "Anywhere in the app", keys: "Alt+Backspace" },
   { id: "settings", label: "Settings", group: "Anywhere in the app", keys: "Ctrl+,", needsModifier: true, find: "preferences" },
   { id: "backup", label: "Backup and data", group: "Anywhere in the app", keys: "Ctrl+Shift+B", needsModifier: true },

@@ -333,6 +333,7 @@ fn dispatch(
         "show" => read_cmds::show(&ctx, rest),
         "history" => read_cmds::history(&ctx, rest),
         "today" => read_cmds::today(&ctx, rest),
+        "report" => read_cmds::report(&ctx, rest),
         "labels" => read_cmds::labels(&ctx, rest),
         "add" => change_cmds::add(&ctx, rest),
         "edit" => change_cmds::edit(&ctx, rest),

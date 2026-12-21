@@ -3,6 +3,7 @@
 
 pub mod activity;
 pub mod board_columns;
+pub mod calendar;
 pub mod capture;
 pub mod detail;
 pub mod history;
@@ -13,6 +14,7 @@ pub mod profile;
 pub mod projects;
 pub mod query;
 pub mod releases;
+pub mod reports;
 pub mod ticket_history;
 pub mod ticket_write;
 pub mod tickets;

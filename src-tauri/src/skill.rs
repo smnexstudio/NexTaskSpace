@@ -143,10 +143,12 @@ ntscli-task projects --json                    # projects with open, overdue and
 ntscli-task list --project PG --json           # open tasks in a project
 ntscli-task list --status in_progress --json   # by status; repeat --status for more
 ntscli-task list --due overdue --json          # overdue | week | has_date | no_date
+ntscli-task list --due-from 2026-12-21 --due-to 2026-12-27 --json   # due in a date range
 ntscli-task search "login bug" --json          # find tasks by title or key, any status
 ntscli-task show PG-45 --json                  # one task: description, comments, labels
 ntscli-task history PG-45 --json               # who changed what, and when
 ntscli-task today --json                       # today's focus, due soon, WIP, suggestions
+ntscli-task report --weeks 4 --json            # done per week, plan hit rate, on time, oldest open
 ntscli-task labels PG --json                   # a project's labels
 ntscli-task epics PG --json                    # epics with progress
 ntscli-task releases PG --json                 # releases; release show PG "1.0" for one

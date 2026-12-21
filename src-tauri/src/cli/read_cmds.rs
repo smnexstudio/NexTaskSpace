@@ -49,6 +49,8 @@ pub(super) fn list_or_search(ctx: &Ctx<'_>, cmd: &str, mut rest: Vec<String>) ->
     let project = take_value(&mut rest, "--project")?;
     let statuses = take_all(&mut rest, "--status")?;
     let due = take_value(&mut rest, "--due")?;
+    let due_from = take_value(&mut rest, "--due-from")?;
+    let due_to = take_value(&mut rest, "--due-to")?;
     let limit = take_value(&mut rest, "--limit")?;
     let parked = take_flag(&mut rest, "--parked");
     let text = if cmd == "search" {
@@ -71,6 +73,13 @@ pub(super) fn list_or_search(ctx: &Ctx<'_>, cmd: &str, mut rest: Vec<String>) ->
                 AppError::validation("--due is overdue, week, has_date or no_date")
             })?);
     }
+    for (d, what) in [(&due_from, "--due-from"), (&due_to, "--due-to")] {
+        if let Some(d) = d {
+            crate::services::calendar::parse_date(d, what)?;
+        }
+    }
+    filter.due_from = due_from;
+    filter.due_to = due_to;
     if let Some(n) = limit {
         let n: u32 = n
             .parse()
@@ -272,6 +281,92 @@ pub(super) fn today(ctx: &Ctx<'_>, rest: Vec<String>) -> AppResult<String> {
     );
     if !v.due.is_empty() {
         s.push_str(&format!("\n\nDue soon:\n{}", lines(&v.due)));
+    }
+    Ok(s)
+}
+
+/// `ntscli-task report`
+pub(super) fn report(ctx: &Ctx<'_>, mut rest: Vec<String>) -> AppResult<String> {
+    let db: &Db = ctx.db;
+    let project = take_value(&mut rest, "--project")?;
+    let weeks = take_value(&mut rest, "--weeks")?;
+    positional(&rest, &[])?;
+    let weeks: u32 = match weeks {
+        Some(w) => w
+            .parse()
+            .ok()
+            .filter(|n| (1..=104).contains(n))
+            .ok_or_else(|| AppError::validation("--weeks is 1 to 104"))?,
+        None => 12,
+    };
+    let pid = project.as_deref().map(|k| project_id(db, k)).transpose()?;
+    let date = services::local_today();
+    let v =
+        db.read(|c| crate::services::reports::view(c, weeks, pid.as_deref(), &date, now_ms()))?;
+    let done: i64 = v.weeks.iter().map(|w| w.done).sum();
+    let created: i64 = v.weeks.iter().map(|w| w.created).sum();
+    let with_due: i64 = v.weeks.iter().map(|w| w.done_with_due).sum();
+    let on_time: i64 = v.weeks.iter().map(|w| w.done_on_time).sum();
+    let planned: i64 = v.plan_days.iter().map(|d| d.planned).sum();
+    let planned_done: i64 = v.plan_days.iter().map(|d| d.done).sum();
+    let pct = |a: i64, b: i64| {
+        if b > 0 {
+            Some((a * 100 + b / 2) / b)
+        } else {
+            None
+        }
+    };
+    if ctx.as_json {
+        return json_text(&json!({
+            "weeks": v.weeks,
+            "done": done,
+            "created": created,
+            "on_time_percent": pct(on_time, with_due),
+            "done_with_due": with_due,
+            "plan_hit_percent": pct(planned_done, planned),
+            "plan_days": v.plan_days,
+            "by_project": v.by_project,
+            "by_type": v.by_type,
+            "by_epic": v.by_epic,
+            "open_count": v.open_count,
+            "parked_count": v.parked_count,
+            "inbox_count": v.inbox_count,
+            "old_count": v.old_count,
+            "oldest": v.oldest.iter().map(ticket_json).collect::<Vec<_>>(),
+        }));
+    }
+    let scope = project.map_or_else(|| "all projects".to_string(), |k| k.to_ascii_uppercase());
+    let mut s = format!("Last {weeks} weeks, {scope}\nDone {done}, created {created}",);
+    if let Some(p) = pct(on_time, with_due) {
+        s.push_str(&format!(
+            "\nOn time: {p}% of {with_due} done tasks that had a due date"
+        ));
+    }
+    if let Some(p) = pct(planned_done, planned) {
+        s.push_str(&format!(
+            "\nPlan hit rate, last 4 weeks: {p}% ({planned_done} of {planned} planned tasks)"
+        ));
+    }
+    s.push_str(&format!(
+        "\nOpen: {} ({} parked), Inbox: {}, older than 90 days: {}\n\nWeek of     Done  Created",
+        v.open_count, v.parked_count, v.inbox_count, v.old_count
+    ));
+    for w in &v.weeks {
+        s.push_str(&format!("\n{}  {:>4}  {:>7}", w.start, w.done, w.created));
+    }
+    if !v.by_project.is_empty() {
+        s.push_str("\n\nDone by project:");
+        for p in &v.by_project {
+            s.push_str(&format!(
+                "\n  {}: {} tasks, {}",
+                p.name,
+                p.tasks,
+                minutes_text(p.minutes)
+            ));
+        }
+    }
+    if !v.oldest.is_empty() {
+        s.push_str(&format!("\n\nOldest open:\n{}", lines(&v.oldest)));
     }
     Ok(s)
 }

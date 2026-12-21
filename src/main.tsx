@@ -4,6 +4,8 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/layout.css";
+import "./styles/calendar.css";
+import "./styles/reports.css";
 
 import { QueryClientProvider } from "@tanstack/react-query";
 import React from "react";

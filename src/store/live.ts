@@ -31,7 +31,7 @@ export const useLive = create<LiveState>((set, get) => ({
 }));
 
 /** Lists and summaries that can show any ticket. */
-const LISTS = ["projects", "counts", "tickets", "today", "activity", "overview", "epicStats", "releases", "history", "search"];
+const LISTS = ["projects", "counts", "tickets", "today", "activity", "overview", "epicStats", "releases", "history", "search", "calendar", "report"];
 
 /** Handles one `data-changed` event; no payload means "refresh everything". */
 export function applyDataChanged(d: DataChanged | null | undefined) {

@@ -117,6 +117,35 @@
     list_board_columns: () => ({ stage_names: {}, columns: [] }),
     get_profile_picture: () => null,
     get_today: () => todayView(),
+    calendar: ({ from, to, projectId }) => {
+      const inScope = (t) => (projectId ? t.project_id === projectId : P(t.project_id).status === "active");
+      const open = live().filter((t) => inScope(t) && !["done", "cancelled"].includes(t.status) && !t.parked);
+      const day = (ms) => new Date(ms).toISOString().slice(0, 10);
+      const plans = [];
+      for (let d = -12; d <= 0; d++) { const date = iso(d); if (date >= from && date <= to && new Date(date).getUTCDay() % 6 !== 0) plans.push({ date, planned: 3 + (d & 1), done: 2 + (-d % 3 === 0 ? 1 : 0) }); }
+      return { from, to, today: iso(0),
+        due: open.filter((t) => t.due_date && t.due_date >= from && t.due_date <= to),
+        done: live().filter((t) => inScope(t) && t.status === "done" && t.done_at && day(t.done_at) >= from && day(t.done_at) <= to),
+        overdue: open.filter((t) => t.due_date && t.due_date < iso(0)),
+        no_date: open.filter((t) => !t.due_date && t.status !== "inbox"), no_date_count: open.filter((t) => !t.due_date && t.status !== "inbox").length,
+        releases: [{ id: "r1", project_id: "p1", project_key: "WEB", project_color: "#4B4FD8", name: "2.4", status: "planned", date: iso(3), shipped: false },
+          { id: "r2", project_id: "p2", project_key: "API", project_color: "#0E9F6E", name: "1.1", status: "shipped", date: iso(-6), shipped: true }]
+          .filter((r) => r.date >= from && r.date <= to && (!projectId || r.project_id === projectId)),
+        plan_days: plans, capacity_minutes: settings.daily_capacity_minutes };
+    },
+    report: ({ weeks }) => {
+      const monday = (d) => { const x = new Date(now + d * DAY); const back = (x.getUTCDay() + 6) % 7; return new Date(x.getTime() - back * DAY).toISOString().slice(0, 10); };
+      const ws = Array.from({ length: weeks }, (_, i) => { const k = weeks - 1 - i; const done = 8 + ((k * 7) % 8); const created = 9 + ((k * 5) % 6);
+        return { start: monday(-7 * k), created, done, done_with_due: 5, done_on_time: 3 + (k % 3), planned: 12, planned_done: 8 + (k % 4), open_at_end: 60 + k }; });
+      const plan_days = []; for (let d = -27; d <= 0; d++) { const date = iso(d); if (new Date(date).getUTCDay() % 6 !== 0) plan_days.push({ date, planned: 3 + (Math.abs(d) % 3 === 0 ? 1 : 0), done: 1 + (Math.abs(d) % 4 === 0 ? 0 : Math.abs(d) % 3) }); }
+      const open = live().filter((t) => !["done", "cancelled", "inbox"].includes(t.status));
+      return { today: iso(0), weeks: ws, plan_days,
+        by_project: [{ id: "p1", name: "Website", color: "#4B4FD8", tasks: 61, minutes: 3480 }, { id: "p2", name: "Backend API", color: "#0E9F6E", tasks: 44, minutes: 2460 }],
+        by_type: [{ id: "feature", name: "feature", color: null, tasks: 40, minutes: 2900 }, { id: "task", name: "task", color: null, tasks: 38, minutes: 1800 }, { id: "bug", name: "bug", color: null, tasks: 21, minutes: 1000 }, { id: "chore", name: "chore", color: null, tasks: 6, minutes: 240 }],
+        by_epic: [{ id: "", name: "No epic", color: null, tasks: 105, minutes: 5940 }],
+        open_count: open.length, parked_count: open.filter((t) => t.parked).length, inbox_count: live().filter((t) => t.status === "inbox").length,
+        old_count: 2, old_parked: 1, oldest: open.slice(0, 5).map((t, i) => ({ ...t, created_at: now - (214 - i * 30) * DAY })) };
+    },
     plan_add: ({ ticketId }) => { if (!plan.includes(ticketId)) plan.push(ticketId); },
     plan_remove: ({ ticketId }) => { const i = plan.indexOf(ticketId); if (i >= 0) plan.splice(i, 1); },
     plan_reorder: ({ ticketIds }) => { plan.splice(0, plan.length, ...ticketIds); },

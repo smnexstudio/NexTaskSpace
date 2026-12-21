@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { DueFilter } from "../bindings/DueFilter";
 
 export type SettingsTab = "backup" | "sync" | "agents" | "cli" | "keys" | "general";
-export type ProjectView = "overview" | "board" | "list" | "epics" | "releases";
+export type ProjectView = "overview" | "board" | "list" | "epics" | "releases" | "calendar" | "reports";
 
 export type Route =
   | { name: "today" }
@@ -13,6 +13,8 @@ export type Route =
   | { name: "parking" }
   | { name: "history" }
   | { name: "notes" }
+  | { name: "calendar" }
+  | { name: "reports" }
   | { name: "project"; id: string; view: ProjectView; epicId?: string; releaseId?: string; due?: DueFilter }
   | { name: "ticket"; id: string };
 
@@ -51,6 +53,8 @@ export const PROJECT_VIEW_TITLE: Record<ProjectView, string> = {
   list: "Backlog",
   epics: "Epics",
   releases: "Releases",
+  calendar: "Calendar",
+  reports: "Reports",
 };
 
 /** Title shown in the top bar breadcrumb for routes that are not about one project or ticket. */
@@ -70,6 +74,10 @@ export function routeTitle(route: Route): string {
       return "History";
     case "notes":
       return "Notes";
+    case "calendar":
+      return "Calendar";
+    case "reports":
+      return "Reports";
     case "project":
       return PROJECT_VIEW_TITLE[route.view];
     case "ticket":

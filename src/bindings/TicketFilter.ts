@@ -24,4 +24,12 @@ done_since?: number,
 /**
  * Matches key or title.
  */
-text?: string, due?: DueFilter, limit?: number, };
+text?: string, due?: DueFilter, 
+/**
+ * Only tickets due on or after this date (YYYY-MM-DD).
+ */
+due_from?: string, 
+/**
+ * Only tickets due on or before this date (YYYY-MM-DD).
+ */
+due_to?: string, limit?: number, };

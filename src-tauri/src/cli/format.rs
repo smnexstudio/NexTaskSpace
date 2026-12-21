@@ -70,3 +70,12 @@ pub(super) fn lines(found: &[TicketSummary]) -> String {
 pub(super) fn json_text(v: &impl serde::Serialize) -> AppResult<String> {
     Ok(serde_json::to_string_pretty(v)?)
 }
+
+/// Minutes as "1h 30m", "45m" or "0m".
+pub(super) fn minutes_text(m: i64) -> String {
+    match (m / 60, m % 60) {
+        (0, m) => format!("{m}m"),
+        (h, 0) => format!("{h}h"),
+        (h, m) => format!("{h}h {m}m"),
+    }
+}
