@@ -169,6 +169,8 @@ pub fn run() {
             commands::notes::delete_note,
             commands::notes::show_all_notes,
             commands::notes::hide_all_notes,
+            commands::data::calendar,
+            commands::data::report,
             commands::data::get_today,
             commands::data::plan_add,
             commands::data::plan_remove,

@@ -91,6 +91,8 @@ const paths = {
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   sidebar: <path d="M4 4h16v16H4zM9 4v16" />,
   checklist: <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" />,
+  calendar: <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" />,
+  chart: <path d="M5 20V12M12 20V5M19 20v-9M3 20h18" />,
   archive: <path d="M3 7h18v4H3zM5 11v9h14v-9M10 15h4" />,
 } satisfies Record<string, ReactNode>;
 

@@ -162,6 +162,8 @@ function ProjectLinks({ p }: { p: ProjectWithStats }) {
         label="Releases"
         trailing={<Count n={releases} label="not shipped" />}
       />
+      <NavLink to={{ name: "project", id, view: "calendar" }} icon="calendar" label="Calendar" />
+      <NavLink to={{ name: "project", id, view: "reports" }} icon="chart" label="Reports" />
     </div>
   );
 }
@@ -341,6 +343,8 @@ export function Sidebar() {
           label="Notes"
           trailing={liveNotes > 0 ? <span className="faint nav-count" aria-label={`${liveNotes} of 5 notes`} title={`${liveNotes} of 5 notes in use`}>{liveNotes}/5</span> : null}
         />
+        <NavLink to={{ name: "calendar" }} icon="calendar" label="Calendar" keys="go.calendar" />
+        <NavLink to={{ name: "reports" }} icon="chart" label="Reports" keys="go.reports" />
         <NavLink to={{ name: "history" }} icon="history" label="History" />
       </div>
 

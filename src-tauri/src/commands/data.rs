@@ -330,6 +330,33 @@ pub fn reopen_ticket(state: State<'_, AppState>, id: String) -> AppResult<Ticket
     state.db.write(&Actor::Me, |w| history::reopen(w, &id))
 }
 
+// ---- calendar and reports ----
+
+#[tauri::command]
+pub fn calendar(
+    state: State<'_, AppState>,
+    from: String,
+    to: String,
+    project_id: Option<String>,
+) -> AppResult<CalendarView> {
+    let today = services::local_today();
+    state
+        .db
+        .read(|c| services::calendar::view(c, &from, &to, project_id.as_deref(), &today))
+}
+
+#[tauri::command]
+pub fn report(
+    state: State<'_, AppState>,
+    weeks: u32,
+    project_id: Option<String>,
+) -> AppResult<ReportView> {
+    let today = services::local_today();
+    state
+        .db
+        .read(|c| services::reports::view(c, weeks, project_id.as_deref(), &today, now_ms()))
+}
+
 // ---- today and activity ----
 
 #[tauri::command]

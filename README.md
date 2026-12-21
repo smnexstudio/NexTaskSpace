@@ -63,9 +63,6 @@ It is built for individuals, often developers, who juggle a few projects at once
 - Exports to JSON, CSV and Markdown. Any export can be locked with a passphrase (it then becomes an AES-encrypted zip).
 - Optional Sync between your own computers on the same private network: encrypted, with no cloud.
 
-**Not included:** sprints, a calendar view, reports or charts, task-to-task links (only a Blocked flag), Git or
-pull-request integration, a cloud service, and any team features.
-
 ## Screenshots
 
 ![The all-projects board: Ready, In progress with its WIP limit, Review and Done this week](.github/assets/board.png)

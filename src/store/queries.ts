@@ -40,12 +40,14 @@ export const keys = {
   tickets: (filter: TicketFilter) => ["tickets", filter] as const,
   ticket: (id: string) => ["ticket", id] as const,
   today: ["today"] as const,
+  calendar: (from: string, to: string, projectId: string | null) => ["calendar", from, to, projectId] as const,
+  report: (weeks: number, projectId: string | null) => ["report", weeks, projectId] as const,
   sync: ["sync"] as const,
 };
 
 /** Data is local and small: after any write, refresh everything that shows tickets. */
 export function invalidateData(qc: QueryClient = queryClient) {
-  for (const k of ["projects", "counts", "tickets", "ticket", "today", "activity", "labels", "epics", "epicStats", "overview", "releases", "history", "notes", "search", "boardColumns"]) {
+  for (const k of ["projects", "counts", "tickets", "ticket", "today", "activity", "labels", "epics", "epicStats", "overview", "releases", "history", "notes", "search", "boardColumns", "calendar", "report"]) {
     void qc.invalidateQueries({ queryKey: [k] });
   }
 }
@@ -148,6 +150,22 @@ export function useBackups() {
 
 export function useStorage() {
   return useQuery({ queryKey: ["backups", "storage"], queryFn: api.storageInfo });
+}
+
+export function useCalendar(from: string, to: string, projectId: string | null) {
+  return useQuery({
+    queryKey: keys.calendar(from, to, projectId),
+    queryFn: () => api.calendar(from, to, projectId),
+    placeholderData: (prev) => prev,
+  });
+}
+
+export function useReport(weeks: number, projectId: string | null) {
+  return useQuery({
+    queryKey: keys.report(weeks, projectId),
+    queryFn: () => api.report(weeks, projectId),
+    placeholderData: (prev) => prev,
+  });
 }
 
 export function useToday() {

@@ -591,6 +591,14 @@ pub struct TicketFilter {
     #[serde(default)]
     #[ts(optional)]
     pub due: Option<DueFilter>,
+    /// Only tickets due on or after this date (YYYY-MM-DD).
+    #[serde(default)]
+    #[ts(optional)]
+    pub due_from: Option<String>,
+    /// Only tickets due on or before this date (YYYY-MM-DD).
+    #[serde(default)]
+    #[ts(optional)]
+    pub due_to: Option<String>,
     #[serde(default)]
     #[ts(optional)]
     pub limit: Option<u32>,
@@ -785,6 +793,107 @@ pub struct TicketEvent {
     /// replaced this one during sync, so its value never showed. "Use this
     /// version" puts it back.
     pub lost: bool,
+}
+
+/// A release on the calendar: on its due date until it ships, then on the
+/// day it shipped.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export)]
+pub struct CalendarRelease {
+    pub id: String,
+    pub project_id: String,
+    pub project_key: String,
+    pub project_color: String,
+    pub name: String,
+    pub status: ReleaseStatus,
+    /// Local date, YYYY-MM-DD.
+    pub date: String,
+    pub shipped: bool,
+}
+
+/// How one day's Today plan went: tasks planned, and how many of them were
+/// done that same day.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[ts(export)]
+pub struct PlanDay {
+    /// Local date, YYYY-MM-DD.
+    pub date: String,
+    pub planned: i64,
+    pub done: i64,
+}
+
+/// Everything the Calendar shows for a range of days.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export)]
+pub struct CalendarView {
+    pub from: String,
+    pub to: String,
+    pub today: String,
+    /// Open tasks due in the range.
+    pub due: Vec<TicketSummary>,
+    /// Tasks done in the range, shown on the day they were done.
+    pub done: Vec<TicketSummary>,
+    /// Open tasks due before today.
+    pub overdue: Vec<TicketSummary>,
+    /// Open tasks with no due date, most pressing first.
+    pub no_date: Vec<TicketSummary>,
+    pub no_date_count: i64,
+    pub releases: Vec<CalendarRelease>,
+    /// Days up to today in the range that had a plan.
+    pub plan_days: Vec<PlanDay>,
+    pub capacity_minutes: i64,
+}
+
+/// One week (Monday to Sunday) of a report.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[ts(export)]
+pub struct ReportWeek {
+    /// The Monday, YYYY-MM-DD.
+    pub start: String,
+    pub created: i64,
+    pub done: i64,
+    /// Done tasks that had a due date, and how many were done by it.
+    pub done_with_due: i64,
+    pub done_on_time: i64,
+    pub planned: i64,
+    pub planned_done: i64,
+    /// Open tasks at the end of the week (now, for this week).
+    pub open_at_end: i64,
+}
+
+/// A slice of the done work: a project, a type or an epic.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[ts(export)]
+pub struct ReportShare {
+    /// The project or epic id, or the type; empty for "No epic".
+    pub id: String,
+    pub name: String,
+    pub color: Option<String>,
+    pub tasks: i64,
+    pub minutes: i64,
+}
+
+/// Reports for the last few weeks, for all projects or one.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export)]
+pub struct ReportView {
+    pub today: String,
+    /// Oldest first; the last one is this week.
+    pub weeks: Vec<ReportWeek>,
+    /// The last 28 days that had a plan.
+    pub plan_days: Vec<PlanDay>,
+    pub by_project: Vec<ReportShare>,
+    pub by_type: Vec<ReportShare>,
+    pub by_epic: Vec<ReportShare>,
+    /// Open tasks (not in the Inbox), parked ones included.
+    pub open_count: i64,
+    pub parked_count: i64,
+    pub inbox_count: i64,
+    /// Open tasks older than 90 days, and how many of those are parked.
+    pub old_count: i64,
+    pub old_parked: i64,
+    /// The five oldest open tasks.
+    pub oldest: Vec<TicketSummary>,
 }
 
 #[cfg(test)]

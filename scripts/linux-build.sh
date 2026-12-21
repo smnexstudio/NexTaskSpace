@@ -23,7 +23,7 @@ curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal >/dev/null
 . "$HOME/.cargo/env"
 
 rsync -a --exclude node_modules --exclude src-tauri/target --exclude dist \
-  --exclude .git --exclude installers /src/ /work/
+  --exclude .git --exclude installers --exclude e2e-report /src/ /work/
 cd /work
 CI=true pnpm install --frozen-lockfile
 # AppImage tooling runs without FUSE inside a container.
